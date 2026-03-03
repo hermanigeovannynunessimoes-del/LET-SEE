@@ -35,24 +35,25 @@ const CustomTooltip = ({ active, payload }: any) => {
 
 const MarketChart: React.FC<MarketChartProps> = ({ data }) => {
   return (
-    <div className="w-full h-[380px] mt-6 select-none">
+    <div className="w-full h-[380px] mt-6 select-none relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-yellow-500/5 to-transparent pointer-events-none"></div>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data}>
           <defs>
             <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#fbbf24" stopOpacity={0.25}/>
+              <stop offset="5%" stopColor="#fbbf24" stopOpacity={0.3}/>
               <stop offset="95%" stopColor="#fbbf24" stopOpacity={0}/>
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="1 1" stroke="rgba(255,255,255,0.03)" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
           <XAxis 
             dataKey="time" 
-            stroke="#333" 
+            stroke="#444" 
             fontSize={9} 
             tickMargin={15}
             axisLine={false}
             tickLine={false}
-            minTickGap={40}
+            minTickGap={60}
             fontFamily="JetBrains Mono"
           />
           <YAxis 
@@ -61,16 +62,16 @@ const MarketChart: React.FC<MarketChartProps> = ({ data }) => {
           />
           <Tooltip 
             content={<CustomTooltip />} 
-            cursor={{ stroke: 'rgba(251, 191, 36, 0.2)', strokeWidth: 1 }}
+            cursor={{ stroke: 'rgba(251, 191, 36, 0.4)', strokeWidth: 1, strokeDasharray: '4 4' }}
           />
           <Area 
             type="monotone" 
             dataKey="price" 
             stroke="#fbbf24" 
-            strokeWidth={3}
+            strokeWidth={2}
             fillOpacity={1} 
             fill="url(#colorPrice)" 
-            animationDuration={200}
+            animationDuration={300}
             isAnimationActive={true}
           />
         </AreaChart>

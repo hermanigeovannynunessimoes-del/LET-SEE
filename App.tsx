@@ -4,6 +4,18 @@ import { ViewState, StockData, UserAccount } from './types';
 import MarketChart from './components/MarketChart';
 import TransferPanel from './components/TransferPanel';
 import { getMarketInsights } from './services/geminiService';
+import { 
+  TrendingUp, 
+  ArrowUpRight, 
+  Wallet, 
+  Globe, 
+  Zap, 
+  LogOut, 
+  ShieldCheck,
+  History,
+  LayoutDashboard,
+  Cpu
+} from 'lucide-react';
 
 const App: React.FC = () => {
   const [view, setView] = useState<ViewState>(ViewState.LOGIN);
@@ -176,12 +188,13 @@ const App: React.FC = () => {
             <p className="text-[9px] text-gray-500 uppercase tracking-[0.2em] font-bold">Total Equity Portfolio</p>
             <p className="text-lg font-black text-white mono leading-none">{formatEuroBeyond(account.equity)}</p>
           </div>
-          <button 
-            onClick={() => setView(ViewState.LOGIN)}
-            className="group flex items-center gap-2 bg-white/5 hover:bg-red-500/10 border border-white/10 hover:border-red-500/30 px-4 py-2 rounded-xl transition-all"
-          >
-            <span className="text-[10px] font-black uppercase tracking-widest group-hover:text-red-500">Log out</span>
-          </button>
+            <button 
+              onClick={() => setView(ViewState.LOGIN)}
+              className="group flex items-center gap-2 bg-white/5 hover:bg-red-500/10 border border-white/10 hover:border-red-500/30 px-4 py-2 rounded-xl transition-all"
+            >
+              <LogOut className="w-3 h-3 text-gray-500 group-hover:text-red-500 transition-colors" />
+              <span className="text-[10px] font-black uppercase tracking-widest group-hover:text-red-500">Log out</span>
+            </button>
         </div>
       </header>
 
@@ -216,7 +229,9 @@ const App: React.FC = () => {
               
               <div className="mt-10 pt-8 border-t border-white/5">
                 <div className="flex items-center gap-5">
-                  <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-xl shadow-inner border border-yellow-500/20">✨</div>
+                  <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-xl shadow-inner border border-yellow-500/20">
+                    <Cpu className="w-6 h-6 text-yellow-500" />
+                  </div>
                   <div className="flex-1">
                     <p className="text-[10px] text-yellow-500/60 uppercase font-black tracking-[0.2em] mb-1">Gemini Quant Commentary</p>
                     <p className="text-base text-gray-200 font-medium italic leading-relaxed">"{insights}"</p>
@@ -228,7 +243,10 @@ const App: React.FC = () => {
             {/* Historical Snapshot */}
             <div className="glass rounded-[2.5rem] border border-white/5 overflow-hidden">
               <div className="px-8 py-6 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
-                <h3 className="font-black text-white uppercase tracking-[0.2em] text-[11px]">Real-Time Block Ledger</h3>
+                <div className="flex items-center gap-3">
+                  <History className="w-4 h-4 text-gray-500" />
+                  <h3 className="font-black text-white uppercase tracking-[0.2em] text-[11px]">Real-Time Block Ledger</h3>
+                </div>
                 <span className="text-[9px] text-gray-500 font-bold uppercase tracking-[0.3em] animate-pulse">Syncing Decimals...</span>
               </div>
               <div className="max-h-[400px] overflow-y-auto no-scrollbar">
@@ -266,7 +284,10 @@ const App: React.FC = () => {
           <div className="lg:col-span-4 space-y-10">
             {/* Liquidity Overview */}
             <div className="glass rounded-[2.5rem] p-10 border border-white/5 relative overflow-hidden">
-              <h3 className="text-[11px] text-gray-500 uppercase tracking-[0.3em] font-black mb-8">Asset Liquidity Bridge</h3>
+              <div className="flex items-center gap-3 mb-8">
+                <Wallet className="w-4 h-4 text-gray-500" />
+                <h3 className="text-[11px] text-gray-500 uppercase tracking-[0.3em] font-black">Asset Liquidity Bridge</h3>
+              </div>
               <div className="space-y-8">
                 <div>
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2">Total Eurobeyond Balance</p>
@@ -294,14 +315,17 @@ const App: React.FC = () => {
             {/* Quatri Metrics */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: 'Scale', val: 'Quatri Trillionario', color: 'text-white' },
-                { label: 'Network', val: 'Decentralised', color: 'text-blue-400' },
-                { label: 'Market', val: 'Seconds', color: 'text-yellow-500' },
-                { label: 'Latency', val: '< 1ms Execution', color: 'text-emerald-500' }
+                { label: 'Scale', val: 'Quatri Trillionario', color: 'text-white', icon: LayoutDashboard },
+                { label: 'Network', val: 'Decentralised', color: 'text-blue-400', icon: Globe },
+                { label: 'Market', val: 'Seconds', color: 'text-yellow-500', icon: Zap },
+                { label: 'Latency', val: '< 1ms Execution', color: 'text-emerald-500', icon: ShieldCheck }
               ].map((stat, i) => (
-                <div key={i} className="glass p-5 rounded-2xl border border-white/5 text-center">
-                  <p className="text-[9px] text-gray-500 uppercase tracking-widest font-black mb-1">{stat.label}</p>
-                  <p className={`text-[10px] font-black uppercase ${stat.color}`}>{stat.val}</p>
+                <div key={i} className="glass p-5 rounded-2xl border border-white/5 text-center flex flex-col items-center justify-center gap-2">
+                  <stat.icon className={`w-4 h-4 ${stat.color} opacity-50`} />
+                  <div>
+                    <p className="text-[9px] text-gray-500 uppercase tracking-widest font-black mb-1">{stat.label}</p>
+                    <p className={`text-[10px] font-black uppercase ${stat.color}`}>{stat.val}</p>
+                  </div>
                 </div>
               ))}
             </div>

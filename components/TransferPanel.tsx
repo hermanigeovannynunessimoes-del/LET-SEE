@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { Send, Landmark, CreditCard, ShieldCheck, Zap } from 'lucide-react';
 
 interface TransferPanelProps {
   onTransfer: (amount: number, iban: string, bank: string) => void;
@@ -40,8 +41,14 @@ const TransferPanel: React.FC<TransferPanelProps> = ({ onTransfer, balance }) =>
   return (
     <div className="glass p-8 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-[11px] font-black text-white uppercase tracking-[0.3em]">Eurobeyond Bridge</h3>
-        <span className="text-[9px] text-emerald-500 font-bold uppercase tracking-widest">Real-Time</span>
+        <div className="flex items-center gap-3">
+          <Send className="w-4 h-4 text-yellow-500" />
+          <h3 className="text-[11px] font-black text-white uppercase tracking-[0.3em]">Eurobeyond Bridge</h3>
+        </div>
+        <span className="text-[9px] text-emerald-500 font-bold uppercase tracking-widest flex items-center gap-1">
+          <Zap className="w-2 h-2" />
+          Real-Time
+        </span>
       </div>
 
       <form onSubmit={handleTransfer} className="space-y-6">
@@ -51,15 +58,17 @@ const TransferPanel: React.FC<TransferPanelProps> = ({ onTransfer, balance }) =>
             <button
               type="button"
               onClick={() => setBank('Wise')}
-              className={`py-3 px-4 rounded-xl text-[10px] font-black tracking-widest transition-all border uppercase ${bank === 'Wise' ? 'bg-white text-black border-white' : 'bg-white/[0.03] text-gray-500 border-white/10 hover:border-white/30'}`}
+              className={`py-3 px-4 rounded-xl text-[10px] font-black tracking-widest transition-all border uppercase flex items-center justify-center gap-2 ${bank === 'Wise' ? 'bg-white text-black border-white' : 'bg-white/[0.03] text-gray-500 border-white/10 hover:border-white/30'}`}
             >
+              <CreditCard className="w-3 h-3" />
               Wise Bridge
             </button>
             <button
               type="button"
               onClick={() => setBank('Caixa Geral')}
-              className={`py-3 px-4 rounded-xl text-[10px] font-black tracking-widest transition-all border uppercase ${bank === 'Caixa Geral' ? 'bg-white text-black border-white' : 'bg-white/[0.03] text-gray-500 border-white/10 hover:border-white/30'}`}
+              className={`py-3 px-4 rounded-xl text-[10px] font-black tracking-widest transition-all border uppercase flex items-center justify-center gap-2 ${bank === 'Caixa Geral' ? 'bg-white text-black border-white' : 'bg-white/[0.03] text-gray-500 border-white/10 hover:border-white/30'}`}
             >
+              <Landmark className="w-3 h-3" />
               CGD Iban
             </button>
           </div>

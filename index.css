@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-500: #fbbf24;
+}
+
+body {
+  @apply bg-[#050505] text-white antialiased overflow-x-hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glass {
+  @apply bg-[#0f0f0f]/70 backdrop-blur-2xl border border-white/10;
+}
+
+.gold-glow {
+  box-shadow: 0 0 40px rgba(251, 191, 36, 0.05);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-gold {
+  animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
